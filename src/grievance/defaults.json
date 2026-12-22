@@ -1,0 +1,3526 @@
+{
+  "pageHeading": "Student Grievance Redressal",
+  "kicker": "University of Delhi · Public Grievance Redressal Portal",
+  "intro": "Submit academic, examination, admission, fee, hostel, or administrative grievances online for time-bound review by the concerned University branch, Department, or College.",
+  "sectionHeading": "Register a New Grievance",
+  "infoBanner": "Please fill in all required details accurately. An OTP will be sent to your email address for verification before you can submit the grievance.",
+  "declarationText": "I hereby declare that the information/document provided above is correct. I shall be responsible for furnishing any wrong information/document.",
+  "requireDeclaration": true,
+  "showTrackerTab": true,
+  "trackerHeading": "Track Submitted Grievance",
+  "trackerIntro": "Enter your Grievance Reference Number (for example, DU-GRV-2026-0001) along with the Email ID used during submission to check real-time status.",
+  "referencePrefix": "DU-GRV",
+  "fields": [
+    {
+      "key": "memberType",
+      "label": "Member Type",
+      "enabled": true,
+      "required": true,
+      "fieldType": "select",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "Select Member Type",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "memberId",
+      "label": "Enrollment Number / Employee ID",
+      "enabled": true,
+      "required": true,
+      "fieldType": "text",
+      "visibleFor": "employee_and_student",
+      "width": "half",
+      "placeholder": "Enter Enrollment Number or Employee ID",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "id_code",
+      "minLength": 3,
+      "maxLength": 30
+    },
+    {
+      "key": "rollNo",
+      "label": "Roll Number",
+      "enabled": true,
+      "required": true,
+      "fieldType": "text",
+      "visibleFor": "student_only",
+      "width": "half",
+      "placeholder": "Enter University Examination Roll Number",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "id_code",
+      "minLength": 3,
+      "maxLength": 30
+    },
+    {
+      "key": "applicantName",
+      "label": "Applicant's Name",
+      "enabled": true,
+      "required": true,
+      "fieldType": "text",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "Enter full name",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "person_name",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    {
+      "key": "contactNo",
+      "label": "Contact Number",
+      "enabled": true,
+      "required": true,
+      "fieldType": "tel",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "10-digit mobile number",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "mobile",
+      "minLength": null,
+      "maxLength": 10
+    },
+    {
+      "key": "email",
+      "label": "Email ID",
+      "enabled": true,
+      "required": true,
+      "fieldType": "email",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "Enter active email address for OTP verification",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "email",
+      "minLength": null,
+      "maxLength": 254
+    },
+    {
+      "key": "address",
+      "label": "Correspondence Address",
+      "enabled": true,
+      "required": false,
+      "fieldType": "textarea",
+      "visibleFor": "all",
+      "width": "full",
+      "placeholder": "Enter residential or hostel correspondence address",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "any",
+      "minLength": null,
+      "maxLength": 500
+    },
+    {
+      "key": "programme",
+      "label": "Programme / Class",
+      "enabled": true,
+      "required": true,
+      "fieldType": "text",
+      "visibleFor": "student_only",
+      "width": "half",
+      "placeholder": "e.g. B.A. (Hons.) Economics, M.Sc. Computer Science",
+      "helpText": "",
+      "maxWords": null,
+      "inputFormat": "plain_text",
+      "minLength": 2,
+      "maxLength": 150
+    },
+    {
+      "key": "college",
+      "label": "College / Institution",
+      "enabled": true,
+      "required": true,
+      "fieldType": "searchable-select",
+      "visibleFor": "student_only",
+      "width": "half",
+      "placeholder": "Search or select DU College / Institution",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "studentLevel",
+      "label": "UG / PG / Research",
+      "enabled": true,
+      "required": true,
+      "fieldType": "select",
+      "visibleFor": "student_only",
+      "width": "half",
+      "placeholder": "Select Academic Level",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "studentOu",
+      "label": "Organization Unit",
+      "enabled": true,
+      "required": true,
+      "fieldType": "searchable-select",
+      "visibleFor": "student_only",
+      "width": "half",
+      "placeholder": "Search or select Organization Unit",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "departmentOu",
+      "label": "Department / Branch / Unit",
+      "enabled": true,
+      "required": true,
+      "fieldType": "searchable-select",
+      "visibleFor": "non_student",
+      "width": "half",
+      "placeholder": "Search or select Department / Section",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "categoryGroup",
+      "label": "Group",
+      "enabled": true,
+      "required": false,
+      "fieldType": "select",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "All Groups (optional filter)",
+      "helpText": "Choose a group to narrow the Grievance Category list.",
+      "maxWords": null
+    },
+    {
+      "key": "category",
+      "label": "Grievance Category",
+      "enabled": true,
+      "required": true,
+      "fieldType": "select",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "Select Grievance Category",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "grievanceLevel",
+      "label": "Grievance Level",
+      "enabled": true,
+      "required": false,
+      "fieldType": "select",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "Select Grievance Level",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "grievancePriority",
+      "label": "Grievance Priority",
+      "enabled": true,
+      "required": false,
+      "fieldType": "select",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "Select Grievance Priority",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "description",
+      "label": "Description",
+      "enabled": true,
+      "required": true,
+      "fieldType": "textarea",
+      "visibleFor": "all",
+      "width": "full",
+      "placeholder": "Enter description of the grievance (not more than 200 words)",
+      "helpText": "",
+      "maxWords": 200,
+      "inputFormat": "any",
+      "minLength": 10,
+      "maxLength": 3000
+    },
+    {
+      "key": "solution",
+      "label": "Proposed Solution",
+      "enabled": true,
+      "required": false,
+      "fieldType": "textarea",
+      "visibleFor": "all",
+      "width": "full",
+      "placeholder": "Enter proposed solution, if any (not more than 200 words)",
+      "helpText": "",
+      "maxWords": 200,
+      "inputFormat": "any",
+      "minLength": null,
+      "maxLength": 3000
+    },
+    {
+      "key": "hasUpload",
+      "label": "Upload Supporting Document?",
+      "enabled": true,
+      "required": true,
+      "fieldType": "select",
+      "visibleFor": "all",
+      "width": "half",
+      "placeholder": "-- Select --",
+      "helpText": "",
+      "maxWords": null
+    },
+    {
+      "key": "document",
+      "label": "Supporting Document",
+      "enabled": true,
+      "required": false,
+      "fieldType": "file",
+      "visibleFor": "when_upload_yes",
+      "width": "half",
+      "placeholder": "",
+      "helpText": "Allowed formats: PDF, JPG, JPEG, PNG (up to 10 MB).",
+      "maxWords": null
+    }
+  ],
+  "memberTypes": [
+    {
+      "value": "12",
+      "label": "Student",
+      "enabled": true,
+      "kind": "student"
+    },
+    {
+      "value": "11",
+      "label": "Employee",
+      "enabled": true,
+      "kind": "employee"
+    },
+    {
+      "value": "14",
+      "label": "Employee (Non-Teaching)",
+      "enabled": true,
+      "kind": "employee"
+    },
+    {
+      "value": "13",
+      "label": "Guest",
+      "enabled": true,
+      "kind": "guest"
+    }
+  ],
+  "studentLevels": [
+    {
+      "value": "UG",
+      "label": "UG",
+      "enabled": true
+    },
+    {
+      "value": "PG",
+      "label": "PG",
+      "enabled": true
+    },
+    {
+      "value": "RESEARCH",
+      "label": "RESEARCH",
+      "enabled": true
+    }
+  ],
+  "colleges": [
+    {
+      "value": "Acharya Narendra Dev College",
+      "label": "Acharya Narendra Dev College",
+      "enabled": true
+    },
+    {
+      "value": "Aditi Mahavidyalaya",
+      "label": "Aditi Mahavidyalaya",
+      "enabled": true
+    },
+    {
+      "value": "Ahilya Bai College of Nursing",
+      "label": "Ahilya Bai College of Nursing",
+      "enabled": true
+    },
+    {
+      "value": "All India Institute of Ayurveda",
+      "label": "All India Institute of Ayurveda",
+      "enabled": true
+    },
+    {
+      "value": "Amar Jyoti Institute of Physiotherapy",
+      "label": "Amar Jyoti Institute of Physiotherapy",
+      "enabled": true
+    },
+    {
+      "value": "Aryabhatta College",
+      "label": "Aryabhatta College",
+      "enabled": true
+    },
+    {
+      "value": "Atma Ram Sanatan Dharma College",
+      "label": "Atma Ram Sanatan Dharma College",
+      "enabled": true
+    },
+    {
+      "value": "Ayurvedic & Unani Tibia College",
+      "label": "Ayurvedic & Unani Tibia College",
+      "enabled": true
+    },
+    {
+      "value": "Bhagini Nivedita College",
+      "label": "Bhagini Nivedita College",
+      "enabled": true
+    },
+    {
+      "value": "Bharati College",
+      "label": "Bharati College",
+      "enabled": true
+    },
+    {
+      "value": "Bhaskaracharya College of Applied Sciences",
+      "label": "Bhaskaracharya College of Applied Sciences",
+      "enabled": true
+    },
+    {
+      "value": "Bhim Rao Ambedkar College",
+      "label": "Bhim Rao Ambedkar College",
+      "enabled": true
+    },
+    {
+      "value": "College of Art",
+      "label": "College of Art",
+      "enabled": true
+    },
+    {
+      "value": "College of Nursing at Army Hospital (R&R)",
+      "label": "College of Nursing at Army Hospital (R&R)",
+      "enabled": true
+    },
+    {
+      "value": "College of Vocational Studies",
+      "label": "College of Vocational Studies",
+      "enabled": true
+    },
+    {
+      "value": "Daulat Ram College",
+      "label": "Daulat Ram College",
+      "enabled": true
+    },
+    {
+      "value": "Deen Dayal Upadhyaya College",
+      "label": "Deen Dayal Upadhyaya College",
+      "enabled": true
+    },
+    {
+      "value": "Delhi College of Arts & Commerce",
+      "label": "Delhi College of Arts & Commerce",
+      "enabled": true
+    },
+    {
+      "value": "Delhi Institute of Pharmaceutical Sciences and Research",
+      "label": "Delhi Institute of Pharmaceutical Sciences and Research",
+      "enabled": true
+    },
+    {
+      "value": "Deshbandhu College (Morning)",
+      "label": "Deshbandhu College (Morning)",
+      "enabled": true
+    },
+    {
+      "value": "Durga Bai Deshmukh College of Special Edu.(VI)",
+      "label": "Durga Bai Deshmukh College of Special Edu.(VI)",
+      "enabled": true
+    },
+    {
+      "value": "Dyal Singh College",
+      "label": "Dyal Singh College",
+      "enabled": true
+    },
+    {
+      "value": "Dyal Singh College (Evening)",
+      "label": "Dyal Singh College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "Florence Nightingale College of Nursing",
+      "label": "Florence Nightingale College of Nursing",
+      "enabled": true
+    },
+    {
+      "value": "G.B. Pant Hospital",
+      "label": "G.B. Pant Hospital",
+      "enabled": true
+    },
+    {
+      "value": "Gargi College",
+      "label": "Gargi College",
+      "enabled": true
+    },
+    {
+      "value": "Hans Raj College",
+      "label": "Hans Raj College",
+      "enabled": true
+    },
+    {
+      "value": "Hindu College",
+      "label": "Hindu College",
+      "enabled": true
+    },
+    {
+      "value": "Holy Family College of Nursing",
+      "label": "Holy Family College of Nursing",
+      "enabled": true
+    },
+    {
+      "value": "Indira Gandhi Institute of Physical Education & Sports Sciences",
+      "label": "Indira Gandhi Institute of Physical Education & Sports Sciences",
+      "enabled": true
+    },
+    {
+      "value": "Indraprastha College for Women",
+      "label": "Indraprastha College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Institute of Home Economics",
+      "label": "Institute of Home Economics",
+      "enabled": true
+    },
+    {
+      "value": "Institute of Human Behaviour & Allied Sciences",
+      "label": "Institute of Human Behaviour & Allied Sciences",
+      "enabled": true
+    },
+    {
+      "value": "Janki Devi Memorial College",
+      "label": "Janki Devi Memorial College",
+      "enabled": true
+    },
+    {
+      "value": "Jesus & Mary College",
+      "label": "Jesus & Mary College",
+      "enabled": true
+    },
+    {
+      "value": "Kalindi College for Women",
+      "label": "Kalindi College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Kamla Nehru College for Women",
+      "label": "Kamla Nehru College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Kasturba Hospital",
+      "label": "Kasturba Hospital",
+      "enabled": true
+    },
+    {
+      "value": "Keshav Mahavidyalaya",
+      "label": "Keshav Mahavidyalaya",
+      "enabled": true
+    },
+    {
+      "value": "Kirori Mal College",
+      "label": "Kirori Mal College",
+      "enabled": true
+    },
+    {
+      "value": "Lady Hardinge Medical College",
+      "label": "Lady Hardinge Medical College",
+      "enabled": true
+    },
+    {
+      "value": "Lady Irwin College",
+      "label": "Lady Irwin College",
+      "enabled": true
+    },
+    {
+      "value": "Lady Shri Ram College for Women",
+      "label": "Lady Shri Ram College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Lakshmi Bai College for Women",
+      "label": "Lakshmi Bai College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Maharaja Agarsen College",
+      "label": "Maharaja Agarsen College",
+      "enabled": true
+    },
+    {
+      "value": "Maharshi Valmiki College of Education",
+      "label": "Maharshi Valmiki College of Education",
+      "enabled": true
+    },
+    {
+      "value": "Maitreyi College for Women",
+      "label": "Maitreyi College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Mata Sundri College for Women",
+      "label": "Mata Sundri College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Maulana Azad Institute of Dental Sciences",
+      "label": "Maulana Azad Institute of Dental Sciences",
+      "enabled": true
+    },
+    {
+      "value": "Maulana Azad Medical College",
+      "label": "Maulana Azad Medical College",
+      "enabled": true
+    },
+    {
+      "value": "Miranda House",
+      "label": "Miranda House",
+      "enabled": true
+    },
+    {
+      "value": "Moti Lal Nehru College",
+      "label": "Moti Lal Nehru College",
+      "enabled": true
+    },
+    {
+      "value": "Moti Lal Nehru College (Evening)",
+      "label": "Moti Lal Nehru College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "National Institute of Health & Family Welfare",
+      "label": "National Institute of Health & Family Welfare",
+      "enabled": true
+    },
+    {
+      "value": "Nehru Homeopathic Medical College & Hospital",
+      "label": "Nehru Homeopathic Medical College & Hospital",
+      "enabled": true
+    },
+    {
+      "value": "Netaji Subhash Institute of Technology",
+      "label": "Netaji Subhash Institute of Technology",
+      "enabled": true
+    },
+    {
+      "value": "P.G.D.A.V. College",
+      "label": "P.G.D.A.V. College",
+      "enabled": true
+    },
+    {
+      "value": "P.G.D.A.V. College (Evening)",
+      "label": "P.G.D.A.V. College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "Pt. Deendayal Upadhyaya Institute of Physically Handicapped",
+      "label": "Pt. Deendayal Upadhyaya Institute of Physically Handicapped",
+      "enabled": true
+    },
+    {
+      "value": "Rajdhani College",
+      "label": "Rajdhani College",
+      "enabled": true
+    },
+    {
+      "value": "Rajkumari Amrit Kaur College of Nursing",
+      "label": "Rajkumari Amrit Kaur College of Nursing",
+      "enabled": true
+    },
+    {
+      "value": "Ram Lal Anand College",
+      "label": "Ram Lal Anand College",
+      "enabled": true
+    },
+    {
+      "value": "Ramanujan College",
+      "label": "Ramanujan College",
+      "enabled": true
+    },
+    {
+      "value": "Ramjas College",
+      "label": "Ramjas College",
+      "enabled": true
+    },
+    {
+      "value": "Satyawati College",
+      "label": "Satyawati College",
+      "enabled": true
+    },
+    {
+      "value": "Satyawati College (Evening)",
+      "label": "Satyawati College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "Shaheed Bhagat Singh College",
+      "label": "Shaheed Bhagat Singh College",
+      "enabled": true
+    },
+    {
+      "value": "Shaheed Bhagat Singh College (Evening)",
+      "label": "Shaheed Bhagat Singh College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "Shaheed Rajguru College of Applied Sciences for Women",
+      "label": "Shaheed Rajguru College of Applied Sciences for Women",
+      "enabled": true
+    },
+    {
+      "value": "Shaheed Sukhdev College of Business Studies",
+      "label": "Shaheed Sukhdev College of Business Studies",
+      "enabled": true
+    },
+    {
+      "value": "Shivaji College",
+      "label": "Shivaji College",
+      "enabled": true
+    },
+    {
+      "value": "Shri Ram College of Commerce",
+      "label": "Shri Ram College of Commerce",
+      "enabled": true
+    },
+    {
+      "value": "Shyam Lal College",
+      "label": "Shyam Lal College",
+      "enabled": true
+    },
+    {
+      "value": "Shyam Lal College (Evening)",
+      "label": "Shyam Lal College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "Shyama Prasad Mukherji College for Women",
+      "label": "Shyama Prasad Mukherji College for Women",
+      "enabled": true
+    },
+    {
+      "value": "Sri Aurobindo College",
+      "label": "Sri Aurobindo College",
+      "enabled": true
+    },
+    {
+      "value": "Sri Aurobindo College (Evening)",
+      "label": "Sri Aurobindo College (Evening)",
+      "enabled": true
+    },
+    {
+      "value": "Sri Guru Gobind Singh College of Commerce",
+      "label": "Sri Guru Gobind Singh College of Commerce",
+      "enabled": true
+    },
+    {
+      "value": "Sri Guru Nanak Dev Khalsa College",
+      "label": "Sri Guru Nanak Dev Khalsa College",
+      "enabled": true
+    },
+    {
+      "value": "Sri Guru Tegh Bahadur Khalsa College",
+      "label": "Sri Guru Tegh Bahadur Khalsa College",
+      "enabled": true
+    },
+    {
+      "value": "Sri Venkateswara College",
+      "label": "Sri Venkateswara College",
+      "enabled": true
+    },
+    {
+      "value": "St. Stephen's College",
+      "label": "St. Stephen's College",
+      "enabled": true
+    },
+    {
+      "value": "Swami Shraddhanand College",
+      "label": "Swami Shraddhanand College",
+      "enabled": true
+    },
+    {
+      "value": "University College of Medical Sciences",
+      "label": "University College of Medical Sciences",
+      "enabled": true
+    },
+    {
+      "value": "Vallabhbhai Patel Chest Institute",
+      "label": "Vallabhbhai Patel Chest Institute",
+      "enabled": true
+    },
+    {
+      "value": "Vivekananda College",
+      "label": "Vivekananda College",
+      "enabled": true
+    },
+    {
+      "value": "Zakir Husain Delhi College",
+      "label": "Zakir Husain Delhi College",
+      "enabled": true
+    },
+    {
+      "value": "Zakir Husain Post Graduate Evening College",
+      "label": "Zakir Husain Post Graduate Evening College",
+      "enabled": true
+    }
+  ],
+  "organizationUnits": [
+    {
+      "code": "2001072",
+      "label": "Academic Branch",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000083",
+      "label": "Acharya Narendra Dev College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000234",
+      "label": "Aditi Mahavidhlaya NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000084",
+      "label": "Aditi Mahavidyalaya",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001214",
+      "label": "Agricultural Economics Research Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001199",
+      "label": "Amar jyoti institute of Physiotherapy",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001121",
+      "label": "AMBEDKAR GANGULY STUDENTS HOUSE FOR WOMEN",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001122",
+      "label": "ARAVALI POST GRADUATE MENS HOSTEL SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000087",
+      "label": "Aryabhatta College (Formally Ram Lal Anand College-Evg.)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000235",
+      "label": "Aryabhatta College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000088",
+      "label": "Atma Ram Sanatan Dharma College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000299",
+      "label": "Audit Section",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000310",
+      "label": "Basic Experimental School Department of Education",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001203",
+      "label": "Basic Experimental School Department of Education Workshop",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000090",
+      "label": "Bhagini Nivedita College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000237",
+      "label": "Bhagini Nivedita College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000091",
+      "label": "Bharati College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000246",
+      "label": "Bharati College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000092",
+      "label": "Bhaskaracharya College of Applied Sciences",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001141",
+      "label": "Braille Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000027",
+      "label": "Campus Law Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001054",
+      "label": "Campus Law Centre Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000215",
+      "label": "Campus of Open Learning",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001212",
+      "label": "Central Instrumentation Facility",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001126",
+      "label": "CENTRAL PLACEMENT CELL",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001173",
+      "label": "Central Public Information Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001032",
+      "label": "Central Reference Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001051",
+      "label": "Central Science Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000314",
+      "label": "Central Store Section",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001166",
+      "label": "Central Students Committee SDC",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001078",
+      "label": "CENTRE FOR ADVANCE STUDIES IN ECONOMICS DEVELOPMENT AND ECONOMICS HISTORY",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001218",
+      "label": "Centre for Disability Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001134",
+      "label": "Centre For Global Studies Formerly Known As Developing Countries Research Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001201",
+      "label": "Centre for Hindu Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001202",
+      "label": "Centre for Independence and Partition Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001045",
+      "label": "CENTRE FOR PROFESSIONAL DEVELOPMENT IN HIGHER EDUCATION",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001148",
+      "label": "Centre For Science Education And Communication",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001204",
+      "label": "Centre for Tribal Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001083",
+      "label": "CENTRE OF ADVANCE STUDIES IN CHEMISTRY OF NATURAL PRODUCTS",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001079",
+      "label": "CENTRE OF ADVANCE STUDIES IN SOCIOLOGY",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001085",
+      "label": "CENTRE OF ADVANCED STUDIES IN CELL BIOLOGY AND EMBROCRINOLOGY",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001084",
+      "label": "CENTRE OF ADVANCED STUDIES IN CELL PLANT MARPHOLOGY AND EMBRYOLOGY",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001081",
+      "label": "CENTRE OF ADVANCED STUDIES IN THEORITICAL PHYSICS and ASTROPHYSICS",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001068",
+      "label": "Chinese and Japanese Studies Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000270",
+      "label": "Cluster Innovation Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000309",
+      "label": "College Branch",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001200",
+      "label": "College of Art",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000097",
+      "label": "College of Vocational Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000238",
+      "label": "College of Vocational Studies NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001135",
+      "label": "Common Services and General Chareges North Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001136",
+      "label": "Common Services and General Charges South Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000301",
+      "label": "Council Branch",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001154",
+      "label": "CR and Vigilance Department",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001158",
+      "label": "D.S. KOTHARI HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000098",
+      "label": "Daulat Ram College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000273",
+      "label": "Dean Student Welfare SDC",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001058",
+      "label": "Dean Students Welfare North Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001130",
+      "label": "Deans Office Faculty of law",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000099",
+      "label": "Deen Dayal Upadhyaya College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000388",
+      "label": "Deen Dayal Upadhyaya College Teaching Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000100",
+      "label": "Delhi College of Arts and Commerce",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001040",
+      "label": "Delhi School of Economics",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000075",
+      "label": "Delhi School of Journalism",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000223",
+      "label": "Delhi University Computer Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001161",
+      "label": "Delhi University Computer Centre SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001071",
+      "label": "Delhi University Library System",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001026",
+      "label": "Delhi University Sports Council",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001067",
+      "label": "Delhi University Students Union",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001169",
+      "label": "Delhi University Teachers Association",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000074",
+      "label": "Department of African Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000062",
+      "label": "Department of Anthropology",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001100",
+      "label": "DEPARTMENT OF APPLIED OPERATIONAL RESEARCH SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000017",
+      "label": "Department of Applied Psychology",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001097",
+      "label": "Department of Applied Psychology SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000110",
+      "label": "Department of Applied Sciences and Humanities",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000007",
+      "label": "Department of Arabic",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000403",
+      "label": "Department of Bio Medical Research",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000190",
+      "label": "Department of Biochemistry SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000191",
+      "label": "Department of BioPhysics SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000063",
+      "label": "Department of Botany",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000008",
+      "label": "Department of Buddhist Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000064",
+      "label": "Department of Chemistry",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000023",
+      "label": "Department of Commerce",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001184",
+      "label": "Department of Computer Engineering",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000031",
+      "label": "Department of Computer Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000072",
+      "label": "Department of Continuing Education and Extension",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000076",
+      "label": "Department of East Asian Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000077",
+      "label": "Department of Economics",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000025",
+      "label": "Department of Education",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001041",
+      "label": "Department of Education Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001112",
+      "label": "DEPARTMENT OF EDUCATIONAL HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001186",
+      "label": "Department of Electrical Engineering",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001185",
+      "label": "Department of Electronics and Communication Engineering",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000193",
+      "label": "Department of Electronics Science SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000009",
+      "label": "Department of English",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001091",
+      "label": "Department of English SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000065",
+      "label": "Department of Environmental Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001094",
+      "label": "DEPARTMENT OF FINANCE AND BUSINESS ECONOMICS SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000259",
+      "label": "Department of Financial Studies SC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000196",
+      "label": "Department of Genetics SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000078",
+      "label": "Department of Geography",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000066",
+      "label": "Department of Geology",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000010",
+      "label": "Department of Germanic and Romance Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000011",
+      "label": "Department of Hindi",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001095",
+      "label": "Department of Hindi SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000079",
+      "label": "Department of History",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000401",
+      "label": "Department of History SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000067",
+      "label": "Department of Home Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000014",
+      "label": "Department of Indian Languages and Literary Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000395",
+      "label": "Department of Indira Gandhi Institute of Physical Education and Sports Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001105",
+      "label": "DEPARTMENT OF INFROMATICS AND COMMUNICATION SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001213",
+      "label": "Department of Jubilee Hall",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000012",
+      "label": "Department of Library and Information Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001050",
+      "label": "Department of Library Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000378",
+      "label": "Department of Life Sciences SC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000013",
+      "label": "Department of Linguistics",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000198",
+      "label": "Department of Management Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001049",
+      "label": "Department of Mathematical Statistic",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000032",
+      "label": "Department of Mathematics",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001137",
+      "label": "Department Of Mathematics SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000199",
+      "label": "Department of Microbiology SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001015",
+      "label": "Department of Modern Indian Languages",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000058",
+      "label": "Department of Music",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000033",
+      "label": "Department of Operational Research",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001196",
+      "label": "Department of Operational Research South Campus",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000015",
+      "label": "Department of Persian",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001093",
+      "label": "Department Of Pharmacy",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000016",
+      "label": "Department of Philosophy",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000387",
+      "label": "Department of Philosophy SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001124",
+      "label": "DEPARTMENT OF PHYSICAL EDUCATION AND SPORTS SCIENCES",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000070",
+      "label": "Department of Physics and Astrophysics",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001082",
+      "label": "DEPARTMENT OF PHYSICS AND ASTROPHYSICS LIQUID HELIUM PLANT",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000200",
+      "label": "Department of Plant Molecular Biology SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000080",
+      "label": "Department of Political Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001098",
+      "label": "Department of Political Science SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001009",
+      "label": "Department of Psychology",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001187",
+      "label": "Department of Psychology SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001190",
+      "label": "Department of Pulmonary Medicine at Vallabhbhai Patel Chest Institute",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000018",
+      "label": "Department of Punjabi",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000019",
+      "label": "Department of Sanskrit",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001096",
+      "label": "Department of Sanskrit SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000020",
+      "label": "Department of Slavonic and Finno Ugrian Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000389",
+      "label": "Department of Social Sciences",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000081",
+      "label": "Department of Social Work",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001110",
+      "label": "DEPARTMENT OF SOCIAL WORK HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001107",
+      "label": "Department of Social Work Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000082",
+      "label": "Department of Sociology",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000034",
+      "label": "Department of Statistics",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000021",
+      "label": "Department of Urdu",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000071",
+      "label": "Department of Zoology",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001086",
+      "label": "DEPARTMENT OF ZOOLOGY TERMITE AND PEST CONTROL SCHEME",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001020",
+      "label": "Departmental Staff Canteen",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001222",
+      "label": "Depatment of Tourism Management",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000102",
+      "label": "Deshbandhu College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001217",
+      "label": "Deshbandhu College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001171",
+      "label": "DESK",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001065",
+      "label": "Dispatch Section",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001167",
+      "label": "Distributed Information Sub Center SDC",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000236",
+      "label": "Dr B R Ambedkar NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000268",
+      "label": "Dr BR Ambedkar Center for Biomedical Research",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000093",
+      "label": "Dr. Bhim Rao Ambedkar College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001164",
+      "label": "DS Kothari Centre for Science",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001149",
+      "label": "DU Social Centre School",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000103",
+      "label": "Durga Bai Deshmukh College of Special Edu.(VI)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000119",
+      "label": "Dyal Singh College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000126",
+      "label": "Dyal Singh College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001142",
+      "label": "East Asian Studies Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000274",
+      "label": "Engineering Section South Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001042",
+      "label": "EQUAL OPPORTUNITY CELL",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001002",
+      "label": "Establishment Branch",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000292",
+      "label": "Estate Section",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000290",
+      "label": "Examination Section North Campus",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000272",
+      "label": "Examination Section South Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001087",
+      "label": "EXTENSION SERVICE DEPARTMENT",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001090",
+      "label": "Faculty of Applied Social Science And Humanities SDC",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2000276",
+      "label": "Faculty of Arts",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001039",
+      "label": "Faculty of Arts and Social Sciences",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001035",
+      "label": "Faculty of Arts Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000351",
+      "label": "Faculty of Commerce and Business Studies",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2000350",
+      "label": "Faculty of Education",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001123",
+      "label": "Faculty of Interdisciplinary and Applied Sciences",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001044",
+      "label": "Faculty of Law",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2000028",
+      "label": "Faculty of Management Studies",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001061",
+      "label": "Faculty of Management Studies Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001099",
+      "label": "Faculty of Mathematical Sciences",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001106",
+      "label": "Faculty of Mathematical Sciences Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001017",
+      "label": "Faculty of Medical Sciences",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001024",
+      "label": "Faculty of Music And Fine Arts",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001034",
+      "label": "Faculty of Science",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001053",
+      "label": "Faculty of Social Sciences",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001047",
+      "label": "Faculty of Technology",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001089",
+      "label": "Faculty of Unani and Ayurvedic Medicines",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2000287",
+      "label": "Finance Section",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001028",
+      "label": "Foreign Students Registry",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001070",
+      "label": "Gandhi Bhawan",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000345",
+      "label": "Garden Committee",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000121",
+      "label": "Gargi College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001115",
+      "label": "GEETANJALI HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000307",
+      "label": "GENERAL BRANCHES",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001143",
+      "label": "German and Romance Studies Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001147",
+      "label": "Graphic Arts Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001066",
+      "label": "Guest House",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001108",
+      "label": "GWYER HALL HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000123",
+      "label": "Hans Raj College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000247",
+      "label": "Hans Raj College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001012",
+      "label": "Hindi Medium Implement Centre",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001060",
+      "label": "Hindi Translating and Typing Cell",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000124",
+      "label": "Hindu College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001215",
+      "label": "Human Development and Family Empowerment",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001014",
+      "label": "I.Q.A.C.",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000221",
+      "label": "Indira Gandhi Institute of Physical Education and Sports Sciences",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000128",
+      "label": "Indraprastha College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000400",
+      "label": "Institute of Cyber Security and Law",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000129",
+      "label": "Institute of Home Economics",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000375",
+      "label": "Institute of Informatics and Communication",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001036",
+      "label": "Institute of Lifelong Learning",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001220",
+      "label": "Institute of Nanomedical Sciences",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001172",
+      "label": "Institution of Eminence",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001152",
+      "label": "Internal Complaints Committee",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001165",
+      "label": "International Guest House",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001109",
+      "label": "INTERNATIONAL STUDENTS HOUSE",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001128",
+      "label": "INTERNATIONAL STUDENTS HOUSE FOR WOMEN",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000130",
+      "label": "Janki Devi Memorial College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000248",
+      "label": "Janki Devi Memorial College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000131",
+      "label": "Jesus and Mary College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000249",
+      "label": "Jesus and Mary College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001076",
+      "label": "JOURNALISM",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000225",
+      "label": "JUBILEE HALL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000132",
+      "label": "Kalindi College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000250",
+      "label": "Kalindi College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000133",
+      "label": "Kamla Nehru College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000134",
+      "label": "Keshav Mahavidyalaya",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000239",
+      "label": "Keshav Mahavidyalaya NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000135",
+      "label": "Kirori Mal College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001151",
+      "label": "Lady Hardinge Medical College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000137",
+      "label": "Lady Irwin College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000138",
+      "label": "Lady Shri Ram College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000139",
+      "label": "Lakshmi Bai College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000251",
+      "label": "Lakshmi Bai College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000285",
+      "label": "Law Centre I",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001069",
+      "label": "Law Centre I Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000286",
+      "label": "Law Centre II",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001062",
+      "label": "Law Centre II Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000342",
+      "label": "LEGAL CELL",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001131",
+      "label": "Legal Service Clinic Faculty of Law",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001193",
+      "label": "LLM-2 Years",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001195",
+      "label": "LLM-3 Years",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001205",
+      "label": "M.Sc Programme in Forensic Science",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000140",
+      "label": "Maharaja Agrasen College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000253",
+      "label": "Maharaja Agrasen college (NCWEB)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000141",
+      "label": "Maharshi Valmiki College of Education",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000252",
+      "label": "Maitreyi college (NCWEB)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000142",
+      "label": "Maitreyi College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001114",
+      "label": "MANSAROWAR HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000143",
+      "label": "Mata Sundri College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000254",
+      "label": "Mata Sundri College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001197",
+      "label": "Maulana Azad Medical College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001116",
+      "label": "MEGHDOOT HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000146",
+      "label": "Miranda House",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000240",
+      "label": "Miranda House NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000147",
+      "label": "Moti Lal Nehru College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000148",
+      "label": "Moti Lal Nehru College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000241",
+      "label": "Moti Lal Nehru College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001188",
+      "label": "MPT Musculoskeletal Physiotherapy (Amar Jyoti Institute of Physiotherapy)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001189",
+      "label": "MPT Neurological Physiotherapy (Amar Jyoti Institute of Physiotherapy)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001206",
+      "label": "National Institute of Health and Family Welfare",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001157",
+      "label": "NCC",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001208",
+      "label": "Neurology in PDUNIPP",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001075",
+      "label": "NODAL OFFICER (CPGRAMS)",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001029",
+      "label": "Non-Collegiate Women's Education Board",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000220",
+      "label": "Non-Collegiate Women's Education Board (NCWEB)",
+      "studentLevels": "PG",
+      "enabled": true
+    },
+    {
+      "code": "2001038",
+      "label": "Non-Formal Education Cell",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001000",
+      "label": "North Campus",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001119",
+      "label": "NORTH EASTERN STUDENT HOUSE FOR WOMEN",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001132",
+      "label": "Office of Dean Alumni",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001001",
+      "label": "Office of the Controller of Examination",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000298",
+      "label": "Office of the Controller of Examination NTS",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001159",
+      "label": "Office of the Controller of Examinations North Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001175",
+      "label": "Office of the Dean _ Academic Affairs",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001221",
+      "label": "Office of the Dean Academic Affairs",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001139",
+      "label": "Office of the Dean Admissions",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001021",
+      "label": "Office of the Dean of Colleges",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000340",
+      "label": "Office of the Dean Planning and Planning Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001156",
+      "label": "Office of the Director School of open learning",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001013",
+      "label": "Office of the Director South Delhi Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001150",
+      "label": "Office Of The Employees Welfare Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001010",
+      "label": "Office of the Finance Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001133",
+      "label": "Office Of The Grievance Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001073",
+      "label": "Office of the Information Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001043",
+      "label": "Office of the Internal Audit Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001003",
+      "label": "Office of the International Relations and Dean Research",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001176",
+      "label": "Office of the Liaison Officer _ SC ST",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001140",
+      "label": "Office Of The Librarian",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001174",
+      "label": "Office of the Nodal Offcer_PWD",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001022",
+      "label": "Office of The Pro Vice Chancellor",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001074",
+      "label": "Office of the Proctor",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001006",
+      "label": "Office of the Registrar",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001155",
+      "label": "Office of the treasurer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001077",
+      "label": "Office of the Vice Chancellor",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001207",
+      "label": "Orthopedics in PDUNIPP",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000151",
+      "label": "P.G.D.A.V. College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000152",
+      "label": "P.G.D.A.V. College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001162",
+      "label": "Pension Cell",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000255",
+      "label": "PGDAV College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001080",
+      "label": "PHYSICS WORKSHOP",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001113",
+      "label": "POST GRADUATE MENS HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000382",
+      "label": "Procurement and Store",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001198",
+      "label": "Pt. Deendayal Upadhyaya National Institute For Persons with Physical Disabilities",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001170",
+      "label": "Public Relations Officer",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001160",
+      "label": "Publication Division",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000308",
+      "label": "RAJBHASHA",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000154",
+      "label": "Rajdhani College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000242",
+      "label": "Rajdhani College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001127",
+      "label": "RAJIV GHANDI POST GRADUATE STUDENTS HOSTEL FOR GIRLS",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000156",
+      "label": "Ram Lal Anand College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000157",
+      "label": "Ramanujan College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000243",
+      "label": "Ramanujan College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000158",
+      "label": "Ramjas College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000338",
+      "label": "Ratan Tata Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001064",
+      "label": "Recruitment Cell",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000284",
+      "label": "Registrar Section",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000385",
+      "label": "Research council",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001138",
+      "label": "S P Jain Advance Management Research Centre SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001011",
+      "label": "Sanitary Staff",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001120",
+      "label": "SARAMATI POST GRADUATE MENS HOSTEL SDC",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000159",
+      "label": "Satyawati College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000160",
+      "label": "Satyawati College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000244",
+      "label": "Satyawati College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001037",
+      "label": "Scholarship Cell",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001016",
+      "label": "School of Environmental Studies CEMDE",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000233",
+      "label": "School of Open Learning",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000397",
+      "label": "School of Open Learning North Female",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000398",
+      "label": "School of Open Learning North Male",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000404",
+      "label": "School of Open Learning South Female",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000396",
+      "label": "School of Open Learning South Male",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001019",
+      "label": "Security Staff",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000162",
+      "label": "Shaheed Bhagat Singh College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000163",
+      "label": "Shaheed Bhagat Singh College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000164",
+      "label": "Shaheed Rajguru College of Applied Sciences for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000165",
+      "label": "Shaheed Sukhdev College of Business Studies",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000166",
+      "label": "Shivaji College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000245",
+      "label": "Shri Aurobindo College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000167",
+      "label": "Shri Ram College of Commerce",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000168",
+      "label": "Shyam Lal College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000169",
+      "label": "Shyam Lal College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000256",
+      "label": "Shyama Prasad Mukerjee College (NCWEB)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000170",
+      "label": "Shyama Prasad Mukherji College for Women",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000394",
+      "label": "SOL Study Center South",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000003",
+      "label": "South Campus",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000377",
+      "label": "South Delhi Campus Library",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000331",
+      "label": "Special Cell",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001209",
+      "label": "Sports in PDUNIPP",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000171",
+      "label": "Sri Aurobindo College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000172",
+      "label": "Sri Aurobindo College (Evening)",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000173",
+      "label": "Sri Guru Gobind Singh College of Commerce",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000257",
+      "label": "Sri Guru Gobind Singh College Of Commerce NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000174",
+      "label": "Sri Guru Nanak Dev Khalsa College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000175",
+      "label": "Sri Guru Tegh Bahadur Khalsa College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000176",
+      "label": "Sri Venkateswara College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000177",
+      "label": "St. Stephen's College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000178",
+      "label": "Swami Shraddhanand College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000293",
+      "label": "TELEPHONE EXCHANGE",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001216",
+      "label": "UDHMODYA FOUNDATION",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001129",
+      "label": "UNDER GRADUATE HOSTEL FOR GIRLS",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001048",
+      "label": "Under graduate Library South Zone G Kail",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001183",
+      "label": "University college of Medical Sciences",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001144",
+      "label": "University Culture Council",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000325",
+      "label": "University Engineer's Office",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000001",
+      "label": "University of Delhi",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001018",
+      "label": "University Science Instrumentation Centre",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001111",
+      "label": "UNVERISTY HOSTEL FOR WOMEN",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001118",
+      "label": "V K R V RAO HOSTEL",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001210",
+      "label": "Value Addition Courses Committee",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000181",
+      "label": "Vivekananda College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000258",
+      "label": "Vivekananda College NCWEB",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2001059",
+      "label": "WOMEN'S STUDIES and DEV. CENTRE",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001145",
+      "label": "Work and Maintenance North Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001146",
+      "label": "Work and Maintenance South Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001030",
+      "label": "WUS Health Centre East",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000306",
+      "label": "WUS Health Centre North",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000275",
+      "label": "WUS Health Centre South Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2001055",
+      "label": "WUS Health Centre West Campus",
+      "studentLevels": "",
+      "enabled": true
+    },
+    {
+      "code": "2000182",
+      "label": "Zakir Husain Delhi College",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    },
+    {
+      "code": "2000183",
+      "label": "Zakir Husain Delhi College Evening",
+      "studentLevels": "UG,PG,RESEARCH",
+      "enabled": true
+    }
+  ],
+  "categoryGroups": [
+    {
+      "value": "9",
+      "label": "Admissions Related",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "10",
+      "label": "Prospectus Related",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "11",
+      "label": "Document Related",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "12",
+      "label": "Fees, Refunds, and Scholarships",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "13",
+      "label": "Academics & Examinations Related",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "14",
+      "label": "Student Amenities Related",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "15",
+      "label": "Quality of Education Related",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "16",
+      "label": "Discrimination, Harassment & Victimization",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "17",
+      "label": "Institutional & Regulatory Non-Compliance",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "5",
+      "label": "General",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "18",
+      "label": "Any Other",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "6",
+      "label": "Other",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "1",
+      "label": "General",
+      "memberTypes": "11",
+      "enabled": true
+    },
+    {
+      "value": "2",
+      "label": "Other",
+      "memberTypes": "11",
+      "enabled": true
+    },
+    {
+      "value": "3",
+      "label": "General",
+      "memberTypes": "14",
+      "enabled": true
+    },
+    {
+      "value": "4",
+      "label": "Other",
+      "memberTypes": "14",
+      "enabled": true
+    },
+    {
+      "value": "7",
+      "label": "General",
+      "memberTypes": "13",
+      "enabled": true
+    },
+    {
+      "value": "8",
+      "label": "Other",
+      "memberTypes": "13",
+      "enabled": true
+    }
+  ],
+  "categories": [
+    {
+      "value": "14",
+      "label": "Admission not in accordance with the declared admission policy of the institution.",
+      "groupValue": "9",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "15",
+      "label": "Irregularity in the process under the declared admission policy of the institution",
+      "groupValue": "9",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "16",
+      "label": "Refusal to admit in accordance with the policy of the institution",
+      "groupValue": "9",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "17",
+      "label": "Non compliance with Law/ Regulation related to reservation in admission",
+      "groupValue": "9",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "18",
+      "label": "Non-publication of prospectus",
+      "groupValue": "10",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "19",
+      "label": "False & Misleading Information in prospectus",
+      "groupValue": "10",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "20",
+      "label": "Withholding of, or refusal to return, any document in the form of certificates of degree, diploma, or any other award or document",
+      "groupValue": "11",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "21",
+      "label": "Demand of fee etc. in excess of that specified",
+      "groupValue": "12",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "22",
+      "label": "Non-payment or delay in payment of scholarships or financial aid",
+      "groupValue": "12",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "23",
+      "label": "Unfair Fee Refund Practices",
+      "groupValue": "12",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "24",
+      "label": "Exam & Result Delays",
+      "groupValue": "13",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "25",
+      "label": "Unfair Evaluation",
+      "groupValue": "13",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "26",
+      "label": "Lack of Amenities",
+      "groupValue": "14",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "27",
+      "label": "Quality of Education related",
+      "groupValue": "15",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "28",
+      "label": "Discrimination, Harassment & Victimization",
+      "groupValue": "16",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "29",
+      "label": "Institutional & Regulatory Non-Compliance",
+      "groupValue": "17",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "30",
+      "label": "Any Other Grievance",
+      "groupValue": "18",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "1",
+      "label": "Grievances Related to Admission",
+      "groupValue": "9",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "3",
+      "label": "Grievances Related to Department",
+      "groupValue": "13",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "2",
+      "label": "Grievances Related to Examination",
+      "groupValue": "13",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "4",
+      "label": "Grievances Related to Hostel",
+      "groupValue": "14",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "5",
+      "label": "Grievances Related to Students with disabilities (PwBD)",
+      "groupValue": "14",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "11",
+      "label": "Other",
+      "groupValue": "6",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "10",
+      "label": "General / Other",
+      "groupValue": "5",
+      "memberTypes": "12",
+      "enabled": true
+    },
+    {
+      "value": "6",
+      "label": "General Grievance",
+      "groupValue": "1",
+      "memberTypes": "11",
+      "enabled": true
+    },
+    {
+      "value": "7",
+      "label": "Other Grievance",
+      "groupValue": "2",
+      "memberTypes": "11",
+      "enabled": true
+    },
+    {
+      "value": "8",
+      "label": "General Grievance",
+      "groupValue": "3",
+      "memberTypes": "14",
+      "enabled": true
+    },
+    {
+      "value": "9",
+      "label": "Other Grievance",
+      "groupValue": "4",
+      "memberTypes": "14",
+      "enabled": true
+    },
+    {
+      "value": "12",
+      "label": "General Grievance",
+      "groupValue": "7",
+      "memberTypes": "13",
+      "enabled": true
+    },
+    {
+      "value": "13",
+      "label": "Other Grievance",
+      "groupValue": "8",
+      "memberTypes": "13",
+      "enabled": true
+    }
+  ],
+  "grievanceLevels": [
+    {
+      "value": "100",
+      "label": "Routine",
+      "enabled": true
+    },
+    {
+      "value": "105",
+      "label": "Mild",
+      "enabled": true
+    },
+    {
+      "value": "109",
+      "label": "Severe",
+      "enabled": true
+    }
+  ],
+  "grievancePriorities": [
+    {
+      "value": "2",
+      "label": "Low",
+      "enabled": true
+    },
+    {
+      "value": "5",
+      "label": "Medium",
+      "enabled": true
+    },
+    {
+      "value": "9",
+      "label": "High",
+      "enabled": true
+    }
+  ],
+  "helpLinks": [
+    {
+      "label": "UGC Regulations for Redressal of Grievances of Students, 2023",
+      "url": "https://www.ugc.gov.in/pdfnews/4675881_Regulation.pdf",
+      "newTab": true,
+      "note": "Statutory guidelines issued by University Grants Commission"
+    },
+    {
+      "label": "DU Student Grievance Redressal Committee (SGRC) Notification",
+      "url": "https://www.du.ac.in/uploads/new-web/31052023_sgrc-notification-2023-rep.pdf",
+      "newTab": true,
+      "note": "Official constitution and committee details"
+    },
+    {
+      "label": "UGC e-Samadhan Portal",
+      "url": "https://samadhaan.ugc.ac.in/",
+      "newTab": true,
+      "note": "Centralized UGC online grievance monitoring system"
+    },
+    {
+      "label": "SC / ST Student Grievance Redressal Guidelines",
+      "url": "http://www.du.ac.in/du/uploads/sc_st_Grievance_1.pdf",
+      "newTab": true,
+      "note": "University of Delhi cell & nodal procedures"
+    },
+    {
+      "label": "Anti-Ragging Helpdesk & Compliance",
+      "url": "/anti-ragging",
+      "newTab": false,
+      "note": "University anti-ragging helpline and undertakings"
+    },
+    {
+      "label": "Internal Complaints Committee (ICC)",
+      "url": "/internal-complaints-committee-icc",
+      "newTab": false,
+      "note": "Protection and redressal mechanism on campus"
+    }
+  ],
+  "otp": {
+    "enabled": true,
+    "expiryMinutes": 10,
+    "resendCooldownSeconds": 60,
+    "sendButtonLabel": "Get OTP",
+    "verifyButtonLabel": "Verify OTP",
+    "otpFieldLabel": "Enter Email OTP",
+    "verifiedMessage": "Email verified successfully. You may now submit your grievance.",
+    "emailSubject": "University of Delhi — One-Time Password for Email Verification",
+    "emailIntro": "Use the One-Time Password (OTP) below to verify your email address before submitting your grievance."
+  },
+  "attachments": {
+    "maxSizeMB": 10,
+    "maxFiles": 1,
+    "allowedExtensions": "jpg,jpeg,pdf,png"
+  },
+  "buttons": {
+    "submitLabel": "Submit Grievance",
+    "resetLabel": "Cancel / Reset",
+    "successHeading": "Grievance Registered Successfully",
+    "successMessage": "Your grievance has been recorded and forwarded to the Grievance Redressal Desk. Please preserve your Reference Number below for tracking."
+  },
+  "notifications": {
+    "sendApplicantConfirmation": true,
+    "confirmationSubject": "Acknowledgement of Grievance — Reference No. {{ref}}",
+    "sendStatusUpdateEmail": true,
+    "adminAlertSubject": "New Grievance Received for Necessary Action — Reference No. {{ref}}",
+    "createAdminNotification": true,
+    "createSupportTicket": true
+  },
+  "ui": {
+    "changeEmailLabel": "Change Email",
+    "otpPlaceholder": "6-digit OTP",
+    "sendingLabel": "Sending...",
+    "verifyingLabel": "Verifying...",
+    "selectPlaceholder": "-- Select --",
+    "hasUploadYesLabel": "Yes",
+    "hasUploadNoLabel": "No",
+    "removeFileLabel": "Remove",
+    "refNumberLabel": "Grievance Reference Number",
+    "copyRefLabel": "Copy Reference",
+    "copiedRefLabel": "Copied",
+    "trackBtnLabel": "Track Grievance Status",
+    "submitAnotherLabel": "Submit Another Grievance",
+    "trackRefLabel": "Reference Number",
+    "trackRefPlaceholder": "e.g. DU-GRV-2026-0001-123",
+    "trackEmailLabel": "Applicant Email ID",
+    "trackEmailPlaceholder": "Email entered during submission",
+    "checkStatusLabel": "Check Status",
+    "checkingLabel": "Checking...",
+    "remarksHeading": "Official Remarks",
+    "sidebarHeading": "Official Guidelines & Cells",
+    "sidebarSubtitle": "Statutory regulations, escalations, and University redressal bodies.",
+    "devOtpNote": "Local test mode (SMTP not configured) — Verification OTP:",
+    "verifyReminderPrefix": "Verify your Email ID above using",
+    "verifyReminderSuffix": "to enable grievance submission.",
+    "otherSpecifyLabel": "Please specify",
+    "otherSpecifyPlaceholder": "Enter the details for \"Other\""
+  }
+}

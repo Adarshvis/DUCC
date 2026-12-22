@@ -15,6 +15,16 @@ function createTransporter() {
 const senderEmail = process.env.SMTP_SENDER_EMAIL || 'cps@uod.ac.in'
 const FROM = `SamarthX <${senderEmail}>`
 
+/** True when SMTP credentials are present in the environment. */
+export function isMailConfigured(): boolean {
+  return Boolean(process.env.SMTP_USERNAME && process.env.SMTP_PASSWORD)
+}
+
+export async function sendMail(options: { to: string; subject: string; html: string }): Promise<void> {
+  const transporter = createTransporter()
+  await transporter.sendMail({ from: FROM, ...options })
+}
+
 export async function sendOtpEmail(to: string, otp: string): Promise<void> {
   const transporter = createTransporter()
   await transporter.sendMail({

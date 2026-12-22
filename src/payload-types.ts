@@ -77,6 +77,8 @@ export interface Config {
     projects: Project;
     trainings: Training;
     'team-page': TeamPage;
+    grievances: Grievance;
+    'grievance-documents': GrievanceDocument;
     forms: Form;
     'form-submissions': FormSubmission;
     'payload-kv': PayloadKv;
@@ -97,6 +99,8 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     trainings: TrainingsSelect<false> | TrainingsSelect<true>;
     'team-page': TeamPageSelect<false> | TeamPageSelect<true>;
+    grievances: GrievancesSelect<false> | GrievancesSelect<true>;
+    'grievance-documents': GrievanceDocumentsSelect<false> | GrievanceDocumentsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -113,12 +117,14 @@ export interface Config {
     'site-settings': SiteSetting;
     header: Header;
     footer: Footer;
+    'grievance-settings': GrievanceSetting;
     'image-optimizer-state': ImageOptimizerState;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'grievance-settings': GrievanceSettingsSelect<false> | GrievanceSettingsSelect<true>;
     'image-optimizer-state': ImageOptimizerStateSelect<false> | ImageOptimizerStateSelect<true>;
   };
   locale: null;
@@ -11770,6 +11776,90 @@ export interface TeamPage {
   createdAt: string;
 }
 /**
+ * Grievances submitted through /grievance-redressal
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievances".
+ */
+export interface Grievance {
+  id: number;
+  referenceNumber: string;
+  status: 'submitted' | 'under_review' | 'forwarded' | 'in_progress' | 'resolved' | 'rejected' | 'closed';
+  /**
+   * Shown to the applicant on the tracking tab and emailed on change.
+   */
+  remarks?: string | null;
+  emailVerified?: boolean | null;
+  memberTypeLabel?: string | null;
+  memberType?: string | null;
+  applicantName: string;
+  email: string;
+  contactNo?: string | null;
+  memberId?: string | null;
+  rollNo?: string | null;
+  address?: string | null;
+  programme?: string | null;
+  college?: string | null;
+  studentLevel?: string | null;
+  organizationUnit?: string | null;
+  organizationUnitCode?: string | null;
+  categoryGroupLabel?: string | null;
+  categoryLabel?: string | null;
+  category?: string | null;
+  grievanceLevel?: string | null;
+  grievancePriority?: string | null;
+  description: string;
+  solution?: string | null;
+  documents?: (number | GrievanceDocument)[] | null;
+  /**
+   * Values of custom fields added in Grievance Form Settings
+   */
+  customData?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  declarationAccepted?: boolean | null;
+  statusHistory?:
+    | {
+        status?:
+          | ('submitted' | 'under_review' | 'forwarded' | 'in_progress' | 'resolved' | 'rejected' | 'closed')
+          | null;
+        changedAt?: string | null;
+        changedBy?: string | null;
+        remarks?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Supporting documents uploaded with grievances
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievance-documents".
+ */
+export interface GrievanceDocument {
+  id: number;
+  referenceNumber?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */
@@ -11941,6 +12031,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'team-page';
         value: number | TeamPage;
+      } | null)
+    | ({
+        relationTo: 'grievances';
+        value: number | Grievance;
+      } | null)
+    | ({
+        relationTo: 'grievance-documents';
+        value: number | GrievanceDocument;
       } | null)
     | ({
         relationTo: 'forms';
@@ -17974,6 +18072,68 @@ export interface TeamPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievances_select".
+ */
+export interface GrievancesSelect<T extends boolean = true> {
+  referenceNumber?: T;
+  status?: T;
+  remarks?: T;
+  emailVerified?: T;
+  memberTypeLabel?: T;
+  memberType?: T;
+  applicantName?: T;
+  email?: T;
+  contactNo?: T;
+  memberId?: T;
+  rollNo?: T;
+  address?: T;
+  programme?: T;
+  college?: T;
+  studentLevel?: T;
+  organizationUnit?: T;
+  organizationUnitCode?: T;
+  categoryGroupLabel?: T;
+  categoryLabel?: T;
+  category?: T;
+  grievanceLevel?: T;
+  grievancePriority?: T;
+  description?: T;
+  solution?: T;
+  documents?: T;
+  customData?: T;
+  declarationAccepted?: T;
+  statusHistory?:
+    | T
+    | {
+        status?: T;
+        changedAt?: T;
+        changedBy?: T;
+        remarks?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievance-documents_select".
+ */
+export interface GrievanceDocumentsSelect<T extends boolean = true> {
+  referenceNumber?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forms_select".
  */
 export interface FormsSelect<T extends boolean = true> {
@@ -18355,7 +18515,7 @@ export interface Header {
                */
               customLabel?: string | null;
               /**
-               * URL path (e.g., "/software", "/projects", "/team")
+               * Internal path (e.g. "/software") or full link (e.g. "https://www.du.ac.in"). Also allowed: mailto:, tel:, #anchor
                */
               customUrl?: string | null;
               /**
@@ -18461,6 +18621,243 @@ export interface Footer {
      * Manually set visitor count (or integrate with analytics)
      */
     count?: number | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Configure the public Student Grievance Redressal page (/grievance-redressal): fields, dropdown options, OTP and notifications.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievance-settings".
+ */
+export interface GrievanceSetting {
+  id: number;
+  /**
+   * Set automatically after the default University of Delhi options are loaded. Untick and save to reload the defaults on the next page visit (this overwrites every list).
+   */
+  seeded?: boolean | null;
+  kicker?: string | null;
+  pageHeading?: string | null;
+  intro?: string | null;
+  sectionHeading?: string | null;
+  infoBanner?: string | null;
+  declarationText?: string | null;
+  requireDeclaration?: boolean | null;
+  showTrackerTab?: boolean | null;
+  trackerHeading?: string | null;
+  trackerIntro?: string | null;
+  /**
+   * Reference numbers look like PREFIX-2026-0001-123
+   */
+  referencePrefix?: string | null;
+  helpLinks?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  fields?:
+    | {
+        /**
+         * Do not rename built-in keys.
+         */
+        key: string;
+        label: string;
+        fieldType: 'text' | 'tel' | 'email' | 'textarea' | 'select' | 'searchable-select' | 'file';
+        visibleFor: 'all' | 'student_only' | 'non_student' | 'employee_and_student' | 'when_upload_yes';
+        width?: ('half' | 'full') | null;
+        enabled?: boolean | null;
+        required?: boolean | null;
+        placeholder?: string | null;
+        helpText?: string | null;
+        /**
+         * Textarea only
+         */
+        maxWords?: number | null;
+        /**
+         * Checked while typing and again on the server. Blank = default for this field.
+         */
+        inputFormat?: ('any' | 'plain_text' | 'person_name' | 'id_code' | 'digits' | 'mobile' | 'email') | null;
+        minLength?: number | null;
+        /**
+         * Capped at 300 (text) / 5000 (textarea).
+         */
+        maxLength?: number | null;
+        /**
+         * Custom dropdown fields only: one option per line. Built-in dropdowns use the option tabs.
+         */
+        options?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * "Kind" decides which fields show (Students only / Non-students). The value is referenced by Category Groups and Categories.
+   */
+  memberTypes?:
+    | {
+        value: string;
+        label: string;
+        kind: 'student' | 'employee' | 'guest';
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  studentLevels?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  grievanceLevels?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  grievancePriorities?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  colleges?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Students see units offering their selected academic level. Employees and guests see every enabled unit.
+   */
+  organizationUnits?:
+    | {
+        code: string;
+        label: string;
+        /**
+         * e.g. UG,PG,RESEARCH — blank = administrative unit
+         */
+        studentLevels?: string | null;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  categoryGroups?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        /**
+         * Member type values this group applies to, comma separated (e.g. 12). Blank = all.
+         */
+        memberTypes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  categories?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        /**
+         * Value of the group it belongs to
+         */
+        groupValue?: string | null;
+        /**
+         * Member type values, comma separated. Blank = all.
+         */
+        memberTypes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  otp?: {
+    enabled?: boolean | null;
+    expiryMinutes?: number | null;
+    resendCooldownSeconds?: number | null;
+    sendButtonLabel?: string | null;
+    verifyButtonLabel?: string | null;
+    otpFieldLabel?: string | null;
+    verifiedMessage?: string | null;
+    emailSubject?: string | null;
+    emailIntro?: string | null;
+  };
+  attachments?: {
+    maxSizeMB?: number | null;
+    /**
+     * How many documents an applicant may attach (1–10).
+     */
+    maxFiles?: number | null;
+    /**
+     * Comma separated. Supported: pdf, jpg, jpeg, png.
+     */
+    allowedExtensions?: string | null;
+  };
+  buttons?: {
+    submitLabel?: string | null;
+    resetLabel?: string | null;
+    successHeading?: string | null;
+    successMessage?: string | null;
+  };
+  /**
+   * Use {{ref}} in subjects for the reference number.
+   */
+  notifications?: {
+    /**
+     * Every new grievance is emailed to the active addresses in this list, and only these. It starts with the Super Admin email(s); add or remove addresses as needed.
+     */
+    recipients?:
+      | {
+          email: string;
+          name?: string | null;
+          active?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    recipientsInitialized?: boolean | null;
+    adminAlertSubject?: string | null;
+    sendApplicantConfirmation?: boolean | null;
+    confirmationSubject?: string | null;
+    sendStatusUpdateEmail?: boolean | null;
+  };
+  ui?: {
+    selectPlaceholder?: string | null;
+    otherSpecifyLabel?: string | null;
+    otherSpecifyPlaceholder?: string | null;
+    changeEmailLabel?: string | null;
+    otpPlaceholder?: string | null;
+    sendingLabel?: string | null;
+    verifyingLabel?: string | null;
+    verifyReminderPrefix?: string | null;
+    verifyReminderSuffix?: string | null;
+    devOtpNote?: string | null;
+    hasUploadYesLabel?: string | null;
+    hasUploadNoLabel?: string | null;
+    removeFileLabel?: string | null;
+    refNumberLabel?: string | null;
+    copyRefLabel?: string | null;
+    copiedRefLabel?: string | null;
+    trackBtnLabel?: string | null;
+    submitAnotherLabel?: string | null;
+    trackRefLabel?: string | null;
+    trackRefPlaceholder?: string | null;
+    trackEmailLabel?: string | null;
+    trackEmailPlaceholder?: string | null;
+    checkStatusLabel?: string | null;
+    checkingLabel?: string | null;
+    remarksHeading?: string | null;
+    sidebarHeading?: string | null;
+    sidebarSubtitle?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -18640,6 +19037,200 @@ export interface FooterSelect<T extends boolean = true> {
         enabled?: T;
         label?: T;
         count?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievance-settings_select".
+ */
+export interface GrievanceSettingsSelect<T extends boolean = true> {
+  seeded?: T;
+  kicker?: T;
+  pageHeading?: T;
+  intro?: T;
+  sectionHeading?: T;
+  infoBanner?: T;
+  declarationText?: T;
+  requireDeclaration?: T;
+  showTrackerTab?: T;
+  trackerHeading?: T;
+  trackerIntro?: T;
+  referencePrefix?: T;
+  helpLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        note?: T;
+        id?: T;
+      };
+  fields?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        fieldType?: T;
+        visibleFor?: T;
+        width?: T;
+        enabled?: T;
+        required?: T;
+        placeholder?: T;
+        helpText?: T;
+        maxWords?: T;
+        inputFormat?: T;
+        minLength?: T;
+        maxLength?: T;
+        options?: T;
+        id?: T;
+      };
+  memberTypes?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        kind?: T;
+        enabled?: T;
+        id?: T;
+      };
+  studentLevels?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  grievanceLevels?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  grievancePriorities?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  colleges?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  organizationUnits?:
+    | T
+    | {
+        code?: T;
+        label?: T;
+        studentLevels?: T;
+        enabled?: T;
+        id?: T;
+      };
+  categoryGroups?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        memberTypes?: T;
+        id?: T;
+      };
+  categories?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        groupValue?: T;
+        memberTypes?: T;
+        id?: T;
+      };
+  otp?:
+    | T
+    | {
+        enabled?: T;
+        expiryMinutes?: T;
+        resendCooldownSeconds?: T;
+        sendButtonLabel?: T;
+        verifyButtonLabel?: T;
+        otpFieldLabel?: T;
+        verifiedMessage?: T;
+        emailSubject?: T;
+        emailIntro?: T;
+      };
+  attachments?:
+    | T
+    | {
+        maxSizeMB?: T;
+        maxFiles?: T;
+        allowedExtensions?: T;
+      };
+  buttons?:
+    | T
+    | {
+        submitLabel?: T;
+        resetLabel?: T;
+        successHeading?: T;
+        successMessage?: T;
+      };
+  notifications?:
+    | T
+    | {
+        recipients?:
+          | T
+          | {
+              email?: T;
+              name?: T;
+              active?: T;
+              id?: T;
+            };
+        recipientsInitialized?: T;
+        adminAlertSubject?: T;
+        sendApplicantConfirmation?: T;
+        confirmationSubject?: T;
+        sendStatusUpdateEmail?: T;
+      };
+  ui?:
+    | T
+    | {
+        selectPlaceholder?: T;
+        otherSpecifyLabel?: T;
+        otherSpecifyPlaceholder?: T;
+        changeEmailLabel?: T;
+        otpPlaceholder?: T;
+        sendingLabel?: T;
+        verifyingLabel?: T;
+        verifyReminderPrefix?: T;
+        verifyReminderSuffix?: T;
+        devOtpNote?: T;
+        hasUploadYesLabel?: T;
+        hasUploadNoLabel?: T;
+        removeFileLabel?: T;
+        refNumberLabel?: T;
+        copyRefLabel?: T;
+        copiedRefLabel?: T;
+        trackBtnLabel?: T;
+        submitAnotherLabel?: T;
+        trackRefLabel?: T;
+        trackRefPlaceholder?: T;
+        trackEmailLabel?: T;
+        trackEmailPlaceholder?: T;
+        checkStatusLabel?: T;
+        checkingLabel?: T;
+        remarksHeading?: T;
+        sidebarHeading?: T;
+        sidebarSubtitle?: T;
       };
   updatedAt?: T;
   createdAt?: T;

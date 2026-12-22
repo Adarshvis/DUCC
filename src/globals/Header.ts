@@ -1,37 +1,30 @@
 import type { GlobalConfig } from 'payload'
 import { publicAccess, adminAccess } from '../access/roles'
+import { filterNavChildren } from '../hooks/syncNavItems'
 
-async function sanitizeHeaderChildPageRefs(data: any, payload: any) {
+/** Drop submenu items whose page was deleted; keep "Custom URL" items. */
+async function sanitizeHeaderChildren(data: any, payload: any) {
   if (!data || !Array.isArray(data.navItems)) return data
 
   const pages = await payload.find({ collection: 'pages', limit: 1000, depth: 0 })
-  const validPageIds = new Set(pages.docs.map((doc: any) => String(doc.id)))
+  const validPageIds = new Set<string>(pages.docs.map((doc: any) => String(doc.id)))
 
   data.navItems = data.navItems.map((item: any) => {
     if (!Array.isArray(item?.children)) return item
-
-    const children = item.children.filter((child: any) => {
-      const pageRef = child?.page
-      if (!pageRef) return false
-      if (typeof pageRef === 'object' && 'id' in pageRef) return validPageIds.has(String(pageRef.id))
-      return validPageIds.has(String(pageRef))
-    })
-
-    return {
-      ...item,
-      children,
-    }
+    return { ...item, children: filterNavChildren(item.children, validPageIds) }
   })
 
   return data
 }
+
+const CUSTOM_URL_PATTERN = /^(\/|#|https?:\/\/|mailto:|tel:)/i
 
 export const Header: GlobalConfig = {
   slug: 'header',
   label: 'Header',
   hooks: {
     beforeChange: [
-      async ({ data, req }) => sanitizeHeaderChildPageRefs(data, req.payload),
+      async ({ data, req }) => sanitizeHeaderChildren(data, req.payload),
     ],
   },
   access: {
@@ -246,8 +239,10 @@ export const Header: GlobalConfig = {
               relationTo: 'pages',
               admin: {
                 description: 'Select a page to link to',
-                condition: (_, siblingData) => siblingData?.type === 'page',
+                condition: (_, siblingData) => siblingData?.type !== 'custom',
               },
+              validate: (value: unknown, { siblingData }: { siblingData: any }) =>
+                siblingData?.type === 'custom' || value ? true : 'Please select a page.',
             },
             {
               name: 'customLabel',
@@ -256,13 +251,27 @@ export const Header: GlobalConfig = {
                 description: 'Link text (e.g., "Software", "Projects")',
                 condition: (_, siblingData) => siblingData?.type === 'custom',
               },
+              validate: (value: unknown, { siblingData }: { siblingData: any }) =>
+                siblingData?.type !== 'custom' || (typeof value === 'string' && value.trim())
+                  ? true
+                  : 'Link text is required for a custom URL.',
             },
             {
               name: 'customUrl',
               type: 'text',
               admin: {
-                description: 'URL path (e.g., "/software", "/projects", "/team")',
+                description:
+                  'Internal path (e.g. "/software") or full link (e.g. "https://www.du.ac.in"). Also allowed: mailto:, tel:, #anchor',
                 condition: (_, siblingData) => siblingData?.type === 'custom',
+              },
+              validate: (value: unknown, { siblingData }: { siblingData: any }) => {
+                if (siblingData?.type !== 'custom') return true
+                const url = typeof value === 'string' ? value.trim() : ''
+                if (!url) return 'URL is required for a custom link.'
+                if (!CUSTOM_URL_PATTERN.test(url)) {
+                  return 'URL must start with "/", "https://", "http://", "mailto:", "tel:" or "#".'
+                }
+                return true
               },
             },
             {
@@ -270,7 +279,7 @@ export const Header: GlobalConfig = {
               type: 'text',
               admin: {
                 description: 'Override label (uses page title if blank) - only for Page type',
-                condition: (_, siblingData) => siblingData?.type === 'page',
+                condition: (_, siblingData) => siblingData?.type !== 'custom',
               },
             },
           ],

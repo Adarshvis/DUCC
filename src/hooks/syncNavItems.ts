@@ -1,5 +1,29 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
+/**
+ * Keep submenu items that still make sense:
+ * - "Custom URL" items: always kept (they have no page). An empty or invalid URL is
+ *   reported by the field's own validation in the Header global, not silently dropped.
+ * - "Page" items: keep only when the linked page still exists.
+ */
+export function filterNavChildren(
+  children: any[] | null | undefined,
+  validPageIds: Set<string>,
+): any[] {
+  if (!Array.isArray(children)) return []
+  return children.filter((child) => {
+    if (child?.type === 'custom') return true
+    const pageRef = child?.page
+    if (pageRef && typeof pageRef === 'object' && 'id' in pageRef) {
+      return validPageIds.has(String(pageRef.id))
+    }
+    if (typeof pageRef === 'number' || typeof pageRef === 'string') {
+      return validPageIds.has(String(pageRef))
+    }
+    return false
+  })
+}
+
 async function syncNavToHeader(payload: any) {
   // 1. Fetch current header to preserve manual items and submenus
   const header = await payload.findGlobal({ slug: 'header', depth: 0 })
@@ -17,23 +41,15 @@ async function syncNavToHeader(payload: any) {
 
   // 2. Fetch all pages so we can distinguish between page links and manual external links
   const allPages = await payload.find({ collection: 'pages', limit: 1000, depth: 0 })
-  const allPageIds = new Set(allPages.docs.map((p: any) => p.id))
+  const allPageIds = new Set<string>(allPages.docs.map((p: any) => String(p.id)))
   const allPageUrls = new Set(allPages.docs.map((p: any) => p.slug === 'home' ? '/' : `/${p.slug}`))
 
   // 3. Filter out existing nav items that belong to pages (we will rebuild them). 
   // This leaves behind completely manual/external links so they don't get deleted!
   const manualNavItems = existingNav.filter((item: any) => !allPageUrls.has(item.url))
 
-  const sanitizeChildren = (children: any[] | null | undefined) => {
-    if (!Array.isArray(children)) return []
-    return children.filter((child) => {
-      const pageRef = child?.page
-      if (typeof pageRef === 'number') return allPageIds.has(pageRef)
-      if (typeof pageRef === 'string') return allPageIds.has(Number(pageRef)) || allPageIds.has(pageRef)
-      if (pageRef && typeof pageRef === 'object' && 'id' in pageRef) return allPageIds.has(pageRef.id)
-      return false
-    })
-  }
+  const sanitizeChildren = (children: any[] | null | undefined) =>
+    filterNavChildren(children, allPageIds)
 
   // 4. Fetch the pages that SHOULD be in the nav
   const activePages = await payload.find({

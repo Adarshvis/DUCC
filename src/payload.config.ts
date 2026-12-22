@@ -23,9 +23,12 @@ import { Software } from './collections/Software'
 import { Projects } from './collections/Projects'
 import { Trainings } from './collections/Trainings'
 import { TeamPage } from './collections/TeamPage'
+import { Grievances } from './collections/Grievances'
+import { GrievanceDocuments } from './collections/GrievanceDocuments'
 import { SiteSettings } from './globals/SiteSettings'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
+import { GrievanceSettings } from './globals/GrievanceSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -60,8 +63,21 @@ export default buildConfig({
       afterDashboard: ['@/components/admin/ApplicationsDashboardCard#default'],
     },
   },
-  collections: [Users, Media, Pages, News, Resumes, JobApplications, Software, Projects, Trainings, TeamPage],
-  globals: [SiteSettings, Header, Footer],
+  collections: [
+    Users,
+    Media,
+    Pages,
+    News,
+    Resumes,
+    JobApplications,
+    Software,
+    Projects,
+    Trainings,
+    TeamPage,
+    Grievances,
+    GrievanceDocuments,
+  ],
+  globals: [SiteSettings, Header, Footer, GrievanceSettings],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures,

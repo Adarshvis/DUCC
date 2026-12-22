@@ -20,6 +20,11 @@ import * as migration_20260413_131000_fix_hero_single_slide_color_columns from '
 import * as migration_20260413_140000_add_goa_snapshot_show_apply_button from './20260413_140000_add_goa_snapshot_show_apply_button';
 import * as migration_20260418_074511_add_hero_constant_overlay_buttons from './20260418_074511_add_hero_constant_overlay_buttons';
 import * as migration_20260419_181559_ducc_hero_extensions from './20260419_181559_ducc_hero_extensions';
+import * as migration_20261222_120000_add_grievance_redressal from './20261222_120000_add_grievance_redressal';
+import * as migration_20261222_130000_grievance_recipients_other from './20261222_130000_grievance_recipients_other';
+import * as migration_20261222_150000_header_custom_submenu from './20261222_150000_header_custom_submenu';
+import * as migration_20261222_160000_grievance_field_input_rules from './20261222_160000_grievance_field_input_rules';
+import * as migration_20261222_170000_grievance_multiple_documents from './20261222_170000_grievance_multiple_documents';
 
 export const migrations = [
   {
@@ -131,5 +136,30 @@ export const migrations = [
     up: migration_20260419_181559_ducc_hero_extensions.up,
     down: migration_20260419_181559_ducc_hero_extensions.down,
     name: '20260419_181559_ducc_hero_extensions'
+  },
+  {
+    up: migration_20261222_120000_add_grievance_redressal.up,
+    down: migration_20261222_120000_add_grievance_redressal.down,
+    name: '20261222_120000_add_grievance_redressal',
+  },
+  {
+    up: migration_20261222_130000_grievance_recipients_other.up,
+    down: migration_20261222_130000_grievance_recipients_other.down,
+    name: '20261222_130000_grievance_recipients_other',
+  },
+  {
+    up: migration_20261222_150000_header_custom_submenu.up,
+    down: migration_20261222_150000_header_custom_submenu.down,
+    name: '20261222_150000_header_custom_submenu',
+  },
+  {
+    up: migration_20261222_160000_grievance_field_input_rules.up,
+    down: migration_20261222_160000_grievance_field_input_rules.down,
+    name: '20261222_160000_grievance_field_input_rules',
+  },
+  {
+    up: migration_20261222_170000_grievance_multiple_documents.up,
+    down: migration_20261222_170000_grievance_multiple_documents.down,
+    name: '20261222_170000_grievance_multiple_documents',
   },
 ];
