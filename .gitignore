@@ -43,6 +43,7 @@ next-env.d.ts
 # database files and backups
 *.dump
 *.sql
+!/GRIEVANCE-MIGRATION.sql
 *.db
 *.sqlite
 *.sqlite3
