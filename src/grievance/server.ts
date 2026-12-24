@@ -44,27 +44,54 @@ async function superAdminEmails(payload: Payload): Promise<string[]> {
   return docs.map((u) => u.email).filter(Boolean)
 }
 
+type SettingsDoc = Record<string, unknown>
+
+/** True when the global still needs the shared settings from defaults.json. */
+function needsSeed(doc: SettingsDoc | null | undefined): boolean {
+  return !doc?.seeded || !Array.isArray(doc.fields) || doc.fields.length === 0
+}
+
 /**
- * Load the grievance-settings global. The first time (or after an admin unticks "seeded")
- * the University of Delhi default fields and dropdown options are written into it.
+ * Write src/grievance/defaults.json (the shared settings committed to git) into the
+ * grievance-settings global. Runs when the global is unseeded or has no fields, or always
+ * with `force`. Recipient emails are per-database and are never overwritten.
+ * Returns the saved document and whether it seeded.
+ */
+export async function seedGrievanceSettings(
+  payload: Payload,
+  { force = false }: { force?: boolean } = {},
+): Promise<{ doc: SettingsDoc; seeded: boolean }> {
+  const doc = (await payload.findGlobal({ slug: 'grievance-settings', depth: 0 })) as unknown as SettingsDoc
+  if (!force && !needsSeed(doc)) return { doc, seeded: false }
+
+  const current = (doc?.notifications || {}) as Record<string, unknown>
+  const saved = (await payload.updateGlobal({
+    slug: 'grievance-settings',
+    data: {
+      ...defaults,
+      notifications: {
+        ...defaults.notifications,
+        recipients: Array.isArray(current.recipients) ? current.recipients : [],
+        recipientsInitialized: Boolean(current.recipientsInitialized),
+      },
+      seeded: true,
+    } as never,
+    depth: 0,
+  })) as unknown as SettingsDoc
+  payload.logger.info('[Grievance] Settings and dropdown options loaded from src/grievance/defaults.json')
+  return { doc: saved, seeded: true }
+}
+
+/**
+ * Load the grievance-settings global, seeding it from defaults.json first if it is empty.
  */
 export async function getGrievanceSettings(payload: Payload): Promise<GrievanceSettingsData> {
-  let doc = (await payload.findGlobal({ slug: 'grievance-settings', depth: 0 })) as unknown as Record<
-    string,
-    unknown
-  >
-
-  if (!doc?.seeded) {
-    try {
-      doc = (await payload.updateGlobal({
-        slug: 'grievance-settings',
-        data: { ...defaults, seeded: true } as never,
-        depth: 0,
-      })) as unknown as Record<string, unknown>
-      payload.logger.info('[Grievance] Default settings and dropdown options seeded')
-    } catch (err) {
-      payload.logger.error(`[Grievance] Could not seed default settings: ${String(err)}`)
-    }
+  let doc: SettingsDoc
+  try {
+    doc = (await seedGrievanceSettings(payload)).doc
+  } catch (err) {
+    payload.logger.error(`[Grievance] Could not seed default settings: ${String(err)}`)
+    doc = (await payload.findGlobal({ slug: 'grievance-settings', depth: 0 })) as unknown as SettingsDoc
   }
 
   // First run: the Super Admin email(s) become the default grievance recipients.

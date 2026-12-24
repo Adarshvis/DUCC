@@ -53,6 +53,16 @@ export default buildConfig({
   onInit: async (payload) => {
     payload.logger.info('[DB] Payload initialized')
     payload.logger.info(`[DB] CMS_DATABASE_URL=${maskDatabaseUrl(databaseUrl)}`)
+    // Fill an empty Grievance Form Settings global (new machine / server) from src/grievance/defaults.json.
+    try {
+      const { seedGrievanceSettings } = await import('./grievance/server')
+      await seedGrievanceSettings(payload)
+    } catch (err) {
+      payload.logger.error(
+        `[Grievance] Could not load grievance settings: ${String(err)}. ` +
+          'Run the docs/manual-pgsql-migration-20261222_*.md scripts first, then `pnpm grievance:seed`.',
+      )
+    }
   },
   admin: {
     user: Users.slug,

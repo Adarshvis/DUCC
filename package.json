@@ -10,6 +10,8 @@
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev -p 3666",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "grievance:export": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" node scripts/grievance-settings.ts export",
+    "grievance:seed": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" node scripts/grievance-settings.ts seed",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",

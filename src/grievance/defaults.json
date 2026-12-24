@@ -1,6 +1,6 @@
 {
-  "pageHeading": "Student Grievance Redressal",
   "kicker": "University of Delhi · Public Grievance Redressal Portal",
+  "pageHeading": "Student Grievance Redressal",
   "intro": "Submit academic, examination, admission, fee, hostel, or administrative grievances online for time-bound review by the concerned University branch, Department, or College.",
   "sectionHeading": "Register a New Grievance",
   "infoBanner": "Please fill in all required details accurately. An OTP will be sent to your email address for verification before you can submit the grievance.",
@@ -10,30 +10,66 @@
   "trackerHeading": "Track Submitted Grievance",
   "trackerIntro": "Enter your Grievance Reference Number (for example, DU-GRV-2026-0001) along with the Email ID used during submission to check real-time status.",
   "referencePrefix": "DU-GRV",
+  "helpLinks": [
+    {
+      "label": "UGC Regulations for Redressal of Grievances of Students, 2023",
+      "url": "https://www.ugc.gov.in/pdfnews/4675881_Regulation.pdf",
+      "newTab": true,
+      "note": "Statutory guidelines issued by University Grants Commission"
+    },
+    {
+      "label": "DU Student Grievance Redressal Committee (SGRC) Notification",
+      "url": "https://www.du.ac.in/uploads/new-web/31052023_sgrc-notification-2023-rep.pdf",
+      "newTab": true,
+      "note": "Official constitution and committee details"
+    },
+    {
+      "label": "UGC e-Samadhan Portal",
+      "url": "https://samadhaan.ugc.ac.in/",
+      "newTab": true,
+      "note": "Centralized UGC online grievance monitoring system"
+    },
+    {
+      "label": "SC / ST Student Grievance Redressal Guidelines",
+      "url": "http://www.du.ac.in/du/uploads/sc_st_Grievance_1.pdf",
+      "newTab": true,
+      "note": "University of Delhi cell & nodal procedures"
+    },
+    {
+      "label": "Anti-Ragging Helpdesk & Compliance",
+      "url": "/anti-ragging",
+      "newTab": false,
+      "note": "University anti-ragging helpline and undertakings"
+    },
+    {
+      "label": "Internal Complaints Committee (ICC)",
+      "url": "/internal-complaints-committee-icc",
+      "newTab": false,
+      "note": "Protection and redressal mechanism on campus"
+    }
+  ],
   "fields": [
     {
       "key": "memberType",
       "label": "Member Type",
-      "enabled": true,
-      "required": true,
       "fieldType": "select",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Select Member Type",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "memberId",
       "label": "Enrollment Number / Employee ID",
-      "enabled": true,
-      "required": true,
       "fieldType": "text",
       "visibleFor": "employee_and_student",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Enter Enrollment Number or Employee ID",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "id_code",
       "minLength": 3,
       "maxLength": 30
@@ -41,14 +77,13 @@
     {
       "key": "rollNo",
       "label": "Roll Number",
-      "enabled": true,
-      "required": true,
       "fieldType": "text",
       "visibleFor": "student_only",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Enter University Examination Roll Number",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "id_code",
       "minLength": 3,
       "maxLength": 30
@@ -56,14 +91,13 @@
     {
       "key": "applicantName",
       "label": "Applicant's Name",
-      "enabled": true,
-      "required": true,
       "fieldType": "text",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Enter full name",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "person_name",
       "minLength": 2,
       "maxLength": 100
@@ -71,59 +105,52 @@
     {
       "key": "contactNo",
       "label": "Contact Number",
-      "enabled": true,
-      "required": true,
       "fieldType": "tel",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "10-digit mobile number",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "mobile",
-      "minLength": null,
       "maxLength": 10
     },
     {
       "key": "email",
       "label": "Email ID",
-      "enabled": true,
-      "required": true,
       "fieldType": "email",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Enter active email address for OTP verification",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "email",
-      "minLength": null,
       "maxLength": 254
     },
     {
       "key": "address",
       "label": "Correspondence Address",
-      "enabled": true,
-      "required": false,
       "fieldType": "textarea",
       "visibleFor": "all",
       "width": "full",
+      "enabled": true,
+      "required": false,
       "placeholder": "Enter residential or hostel correspondence address",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "any",
-      "minLength": null,
       "maxLength": 500
     },
     {
       "key": "programme",
       "label": "Programme / Class",
-      "enabled": true,
-      "required": true,
       "fieldType": "text",
       "visibleFor": "student_only",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "e.g. B.A. (Hons.) Economics, M.Sc. Computer Science",
       "helpText": "",
-      "maxWords": null,
       "inputFormat": "plain_text",
       "minLength": 2,
       "maxLength": 150
@@ -131,107 +158,99 @@
     {
       "key": "college",
       "label": "College / Institution",
-      "enabled": true,
-      "required": true,
       "fieldType": "searchable-select",
       "visibleFor": "student_only",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Search or select DU College / Institution",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "studentLevel",
       "label": "UG / PG / Research",
-      "enabled": true,
-      "required": true,
       "fieldType": "select",
       "visibleFor": "student_only",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Select Academic Level",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "studentOu",
       "label": "Organization Unit",
-      "enabled": true,
-      "required": true,
       "fieldType": "searchable-select",
       "visibleFor": "student_only",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Search or select Organization Unit",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "departmentOu",
       "label": "Department / Branch / Unit",
-      "enabled": true,
-      "required": true,
       "fieldType": "searchable-select",
       "visibleFor": "non_student",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Search or select Department / Section",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "categoryGroup",
       "label": "Group",
-      "enabled": true,
-      "required": false,
       "fieldType": "select",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": false,
       "placeholder": "All Groups (optional filter)",
-      "helpText": "Choose a group to narrow the Grievance Category list.",
-      "maxWords": null
+      "helpText": "Choose a group to narrow the Grievance Category list."
     },
     {
       "key": "category",
       "label": "Grievance Category",
-      "enabled": true,
-      "required": true,
       "fieldType": "select",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "Select Grievance Category",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "grievanceLevel",
       "label": "Grievance Level",
-      "enabled": true,
-      "required": false,
       "fieldType": "select",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": false,
       "placeholder": "Select Grievance Level",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "grievancePriority",
       "label": "Grievance Priority",
-      "enabled": true,
-      "required": false,
       "fieldType": "select",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": false,
       "placeholder": "Select Grievance Priority",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "description",
       "label": "Description",
-      "enabled": true,
-      "required": true,
       "fieldType": "textarea",
       "visibleFor": "all",
       "width": "full",
+      "enabled": true,
+      "required": true,
       "placeholder": "Enter description of the grievance (not more than 200 words)",
       "helpText": "",
       "maxWords": 200,
@@ -242,67 +261,64 @@
     {
       "key": "solution",
       "label": "Proposed Solution",
-      "enabled": true,
-      "required": false,
       "fieldType": "textarea",
       "visibleFor": "all",
       "width": "full",
+      "enabled": true,
+      "required": false,
       "placeholder": "Enter proposed solution, if any (not more than 200 words)",
       "helpText": "",
       "maxWords": 200,
       "inputFormat": "any",
-      "minLength": null,
       "maxLength": 3000
     },
     {
       "key": "hasUpload",
       "label": "Upload Supporting Document?",
-      "enabled": true,
-      "required": true,
       "fieldType": "select",
       "visibleFor": "all",
       "width": "half",
+      "enabled": true,
+      "required": true,
       "placeholder": "-- Select --",
-      "helpText": "",
-      "maxWords": null
+      "helpText": ""
     },
     {
       "key": "document",
       "label": "Supporting Document",
-      "enabled": true,
-      "required": false,
       "fieldType": "file",
       "visibleFor": "when_upload_yes",
       "width": "half",
+      "enabled": true,
+      "required": false,
       "placeholder": "",
-      "helpText": "Allowed formats: PDF, JPG, JPEG, PNG (up to 10 MB).",
-      "maxWords": null
+      "helpText": "Allowed formats: PDF, JPG, JPEG, PNG (up to 10 MB)."
     }
   ],
   "memberTypes": [
     {
       "value": "12",
       "label": "Student",
-      "enabled": true,
-      "kind": "student"
+      "kind": "student",
+      "enabled": true
     },
     {
       "value": "11",
-      "label": "Employee",
-      "enabled": true,
-      "kind": "employee"
+      "label": "Faculty",
+      "kind": "employee",
+      "enabled": true
     },
     {
       "value": "14",
       "label": "Employee (Non-Teaching)",
-      "enabled": true,
-      "kind": "employee"
+      "kind": "employee",
+      "enabled": true
     },
     {
       "value": "13",
       "label": "Guest",
-      "enabled": true,
-      "kind": "guest"
+      "kind": "guest",
+      "enabled": true
     }
   ],
   "studentLevels": [
@@ -319,6 +335,40 @@
     {
       "value": "RESEARCH",
       "label": "RESEARCH",
+      "enabled": true
+    }
+  ],
+  "grievanceLevels": [
+    {
+      "value": "100",
+      "label": "Routine",
+      "enabled": true
+    },
+    {
+      "value": "105",
+      "label": "Mild",
+      "enabled": true
+    },
+    {
+      "value": "109",
+      "label": "Severe",
+      "enabled": true
+    }
+  ],
+  "grievancePriorities": [
+    {
+      "value": "2",
+      "label": "Low",
+      "enabled": true
+    },
+    {
+      "value": "5",
+      "label": "Medium",
+      "enabled": true
+    },
+    {
+      "value": "9",
+      "label": "High",
       "enabled": true
     }
   ],
@@ -3074,394 +3124,322 @@
     {
       "value": "9",
       "label": "Admissions Related",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "10",
       "label": "Prospectus Related",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "11",
       "label": "Document Related",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "12",
       "label": "Fees, Refunds, and Scholarships",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "13",
       "label": "Academics & Examinations Related",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "14",
       "label": "Student Amenities Related",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "15",
       "label": "Quality of Education Related",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "16",
       "label": "Discrimination, Harassment & Victimization",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "17",
       "label": "Institutional & Regulatory Non-Compliance",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "5",
       "label": "General",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "18",
       "label": "Any Other",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "6",
       "label": "Other",
-      "memberTypes": "12",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "12"
     },
     {
       "value": "1",
       "label": "General",
-      "memberTypes": "11",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "11"
     },
     {
       "value": "2",
       "label": "Other",
-      "memberTypes": "11",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "11"
     },
     {
       "value": "3",
       "label": "General",
-      "memberTypes": "14",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "14"
     },
     {
       "value": "4",
       "label": "Other",
-      "memberTypes": "14",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "14"
     },
     {
       "value": "7",
       "label": "General",
-      "memberTypes": "13",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "13"
     },
     {
       "value": "8",
       "label": "Other",
-      "memberTypes": "13",
-      "enabled": true
+      "enabled": true,
+      "memberTypes": "13"
     }
   ],
   "categories": [
     {
       "value": "14",
       "label": "Admission not in accordance with the declared admission policy of the institution.",
+      "enabled": true,
       "groupValue": "9",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "15",
       "label": "Irregularity in the process under the declared admission policy of the institution",
+      "enabled": true,
       "groupValue": "9",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "16",
       "label": "Refusal to admit in accordance with the policy of the institution",
+      "enabled": true,
       "groupValue": "9",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "17",
       "label": "Non compliance with Law/ Regulation related to reservation in admission",
+      "enabled": true,
       "groupValue": "9",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "18",
       "label": "Non-publication of prospectus",
+      "enabled": true,
       "groupValue": "10",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "19",
       "label": "False & Misleading Information in prospectus",
+      "enabled": true,
       "groupValue": "10",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "20",
       "label": "Withholding of, or refusal to return, any document in the form of certificates of degree, diploma, or any other award or document",
+      "enabled": true,
       "groupValue": "11",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "21",
       "label": "Demand of fee etc. in excess of that specified",
+      "enabled": true,
       "groupValue": "12",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "22",
       "label": "Non-payment or delay in payment of scholarships or financial aid",
+      "enabled": true,
       "groupValue": "12",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "23",
       "label": "Unfair Fee Refund Practices",
+      "enabled": true,
       "groupValue": "12",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "24",
       "label": "Exam & Result Delays",
+      "enabled": true,
       "groupValue": "13",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "25",
       "label": "Unfair Evaluation",
+      "enabled": true,
       "groupValue": "13",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "26",
       "label": "Lack of Amenities",
+      "enabled": true,
       "groupValue": "14",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "27",
       "label": "Quality of Education related",
+      "enabled": true,
       "groupValue": "15",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "28",
       "label": "Discrimination, Harassment & Victimization",
+      "enabled": true,
       "groupValue": "16",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "29",
       "label": "Institutional & Regulatory Non-Compliance",
+      "enabled": true,
       "groupValue": "17",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "30",
       "label": "Any Other Grievance",
+      "enabled": true,
       "groupValue": "18",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "1",
       "label": "Grievances Related to Admission",
+      "enabled": true,
       "groupValue": "9",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "3",
       "label": "Grievances Related to Department",
+      "enabled": true,
       "groupValue": "13",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "2",
       "label": "Grievances Related to Examination",
+      "enabled": true,
       "groupValue": "13",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "4",
       "label": "Grievances Related to Hostel",
+      "enabled": true,
       "groupValue": "14",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "5",
       "label": "Grievances Related to Students with disabilities (PwBD)",
+      "enabled": true,
       "groupValue": "14",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "11",
       "label": "Other",
+      "enabled": true,
       "groupValue": "6",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "10",
       "label": "General / Other",
+      "enabled": true,
       "groupValue": "5",
-      "memberTypes": "12",
-      "enabled": true
+      "memberTypes": "12"
     },
     {
       "value": "6",
       "label": "General Grievance",
+      "enabled": true,
       "groupValue": "1",
-      "memberTypes": "11",
-      "enabled": true
+      "memberTypes": "11"
     },
     {
       "value": "7",
       "label": "Other Grievance",
+      "enabled": true,
       "groupValue": "2",
-      "memberTypes": "11",
-      "enabled": true
+      "memberTypes": "11"
     },
     {
       "value": "8",
       "label": "General Grievance",
+      "enabled": true,
       "groupValue": "3",
-      "memberTypes": "14",
-      "enabled": true
+      "memberTypes": "14"
     },
     {
       "value": "9",
       "label": "Other Grievance",
+      "enabled": true,
       "groupValue": "4",
-      "memberTypes": "14",
-      "enabled": true
+      "memberTypes": "14"
     },
     {
       "value": "12",
       "label": "General Grievance",
+      "enabled": true,
       "groupValue": "7",
-      "memberTypes": "13",
-      "enabled": true
+      "memberTypes": "13"
     },
     {
       "value": "13",
       "label": "Other Grievance",
+      "enabled": true,
       "groupValue": "8",
-      "memberTypes": "13",
-      "enabled": true
-    }
-  ],
-  "grievanceLevels": [
-    {
-      "value": "100",
-      "label": "Routine",
-      "enabled": true
-    },
-    {
-      "value": "105",
-      "label": "Mild",
-      "enabled": true
-    },
-    {
-      "value": "109",
-      "label": "Severe",
-      "enabled": true
-    }
-  ],
-  "grievancePriorities": [
-    {
-      "value": "2",
-      "label": "Low",
-      "enabled": true
-    },
-    {
-      "value": "5",
-      "label": "Medium",
-      "enabled": true
-    },
-    {
-      "value": "9",
-      "label": "High",
-      "enabled": true
-    }
-  ],
-  "helpLinks": [
-    {
-      "label": "UGC Regulations for Redressal of Grievances of Students, 2023",
-      "url": "https://www.ugc.gov.in/pdfnews/4675881_Regulation.pdf",
-      "newTab": true,
-      "note": "Statutory guidelines issued by University Grants Commission"
-    },
-    {
-      "label": "DU Student Grievance Redressal Committee (SGRC) Notification",
-      "url": "https://www.du.ac.in/uploads/new-web/31052023_sgrc-notification-2023-rep.pdf",
-      "newTab": true,
-      "note": "Official constitution and committee details"
-    },
-    {
-      "label": "UGC e-Samadhan Portal",
-      "url": "https://samadhaan.ugc.ac.in/",
-      "newTab": true,
-      "note": "Centralized UGC online grievance monitoring system"
-    },
-    {
-      "label": "SC / ST Student Grievance Redressal Guidelines",
-      "url": "http://www.du.ac.in/du/uploads/sc_st_Grievance_1.pdf",
-      "newTab": true,
-      "note": "University of Delhi cell & nodal procedures"
-    },
-    {
-      "label": "Anti-Ragging Helpdesk & Compliance",
-      "url": "/anti-ragging",
-      "newTab": false,
-      "note": "University anti-ragging helpline and undertakings"
-    },
-    {
-      "label": "Internal Complaints Committee (ICC)",
-      "url": "/internal-complaints-committee-icc",
-      "newTab": false,
-      "note": "Protection and redressal mechanism on campus"
+      "memberTypes": "13"
     }
   ],
   "otp": {
@@ -3487,19 +3465,22 @@
     "successMessage": "Your grievance has been recorded and forwarded to the Grievance Redressal Desk. Please preserve your Reference Number below for tracking."
   },
   "notifications": {
+    "adminAlertSubject": "New Grievance Received for Necessary Action — Reference No. {{ref}}",
     "sendApplicantConfirmation": true,
     "confirmationSubject": "Acknowledgement of Grievance — Reference No. {{ref}}",
-    "sendStatusUpdateEmail": true,
-    "adminAlertSubject": "New Grievance Received for Necessary Action — Reference No. {{ref}}",
-    "createAdminNotification": true,
-    "createSupportTicket": true
+    "sendStatusUpdateEmail": true
   },
   "ui": {
+    "selectPlaceholder": "-- Select --",
+    "otherSpecifyLabel": "Please specify",
+    "otherSpecifyPlaceholder": "Enter the details for \"Other\"",
     "changeEmailLabel": "Change Email",
     "otpPlaceholder": "6-digit OTP",
     "sendingLabel": "Sending...",
     "verifyingLabel": "Verifying...",
-    "selectPlaceholder": "-- Select --",
+    "verifyReminderPrefix": "Verify your Email ID above using",
+    "verifyReminderSuffix": "to enable grievance submission.",
+    "devOtpNote": "Local test mode (SMTP not configured) — Verification OTP:",
     "hasUploadYesLabel": "Yes",
     "hasUploadNoLabel": "No",
     "removeFileLabel": "Remove",
@@ -3516,11 +3497,6 @@
     "checkingLabel": "Checking...",
     "remarksHeading": "Official Remarks",
     "sidebarHeading": "Official Guidelines & Cells",
-    "sidebarSubtitle": "Statutory regulations, escalations, and University redressal bodies.",
-    "devOtpNote": "Local test mode (SMTP not configured) — Verification OTP:",
-    "verifyReminderPrefix": "Verify your Email ID above using",
-    "verifyReminderSuffix": "to enable grievance submission.",
-    "otherSpecifyLabel": "Please specify",
-    "otherSpecifyPlaceholder": "Enter the details for \"Other\""
+    "sidebarSubtitle": "Statutory regulations, escalations, and University redressal bodies."
   }
 }
